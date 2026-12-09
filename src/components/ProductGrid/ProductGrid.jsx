@@ -1,31 +1,151 @@
 
-import products from "../../data/products";
-import ProductCard from "../ProductCard/ProductCard";
+import { Search, X, SlidersHorizontal } from "lucide-react";
+
+import products from "../../data/products.js";
+import ProductCard from "../ProductCard/ProductCard.jsx";
+
 import "./ProductGrid.css";
 
-function ProductGrid() {
-  return (
-    <section className="products-section" id="products">
+function ProductGrid({
+  search,
+  setSearch,
+  category,
+  setCategory,
+  onAddToCart,
+}) {
+  const categories = [
+    "All",
+    ...new Set(products.map((product) => product.category)),
+  ];
 
-      <div className="section-heading">
+  const filteredProducts = products.filter((product) => {
+    const matchesSearch = product.title
+      .toLowerCase()
+      .includes(search.toLowerCase().trim());
+
+    const matchesCategory =
+      category === "All" || product.category === category;
+
+    return matchesSearch && matchesCategory;
+  });
+
+  return (
+    <section className="collection" id="products">
+
+      <div className="collection-header">
+
         <div>
-          <p className="section-label">OUR COLLECTION</p>
-          <h2>Explore Products</h2>
+          <span className="collection-eyebrow">
+            THE OMNISTORE SELECTION
+          </span>
+
+          <h2>
+            Explore the <span>collection.</span>
+          </h2>
+
+          <p>
+            Thoughtfully picked products.
+            Everyday essentials, elevated.
+          </p>
         </div>
 
-        <p className="product-count">
-          {products.length} Products
-        </p>
+        <div className="collection-counter">
+          <span>CURATED PRODUCTS</span>
+          <strong>{filteredProducts.length.toString().padStart(2, "0")}</strong>
+        </div>
+
       </div>
 
-      <div className="product-grid">
-        {products.map((product) => (
-          <ProductCard
-            key={product.id}
-            product={product}
+      <div className="collection-toolbar">
+
+        <div className="category-filters">
+          <SlidersHorizontal size={17} />
+
+          {categories.map((item) => (
+            <button
+              key={item}
+              className={`category-button ${
+                category === item ? "active" : ""
+              }`}
+              onClick={() => setCategory(item)}
+            >
+              {item}
+            </button>
+          ))}
+        </div>
+
+        <div className="search-box">
+          <Search size={18} />
+
+          <input
+            type="text"
+            placeholder="Search the collection..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            aria-label="Search products"
           />
-        ))}
+
+          {search && (
+            <button
+              className="clear-search"
+              onClick={() => setSearch("")}
+              aria-label="Clear search"
+            >
+              <X size={17} />
+            </button>
+          )}
+        </div>
+
       </div>
+
+      <div className="active-filter">
+        <span>
+          SHOWING {filteredProducts.length} PRODUCTS
+        </span>
+
+        {(search || category !== "All") && (
+          <button
+            onClick={() => {
+              setSearch("");
+              setCategory("All");
+            }}
+          >
+            CLEAR FILTERS <X size={13} />
+          </button>
+        )}
+      </div>
+
+      {filteredProducts.length > 0 ? (
+        <div className="product-grid">
+          {filteredProducts.map((product) => (
+            <ProductCard
+              key={product.id}
+              product={product}
+              onAddToCart={onAddToCart}
+            />
+          ))}
+        </div>
+      ) : (
+        <div className="empty-results">
+          <Search size={35} strokeWidth={1.3} />
+
+          <h3>No products found.</h3>
+
+          <p>
+            We couldn't find anything matching your search.
+            Try another product or category.
+          </p>
+
+          <button
+            onClick={() => {
+              setSearch("");
+              setCategory("All");
+            }}
+          >
+            RESET COLLECTION
+          </button>
+        </div>
+      )}
 
     </section>
   );

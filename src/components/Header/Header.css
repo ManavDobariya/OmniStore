@@ -1,64 +1,116 @@
 
 .header {
+  height: 76px;
   width: 100%;
-  border-bottom: 1px solid #eeeeee;
-  background: #ffffff;
+  background: #f5f3ef;
+  border-bottom: 1px solid #e4e1db;
   position: sticky;
   top: 0;
-  z-index: 10;
+  z-index: 50;
 }
 
-.header-container {
-  max-width: 1200px;
+.header-inner {
+  max-width: 1440px;
+  height: 100%;
+  padding: 0 6%;
   margin: auto;
-  padding: 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
 
-.logo {
-  font-size: 25px;
-  font-weight: 800;
-  color: #111111;
+.brand {
   text-decoration: none;
-  letter-spacing: -1px;
+  color: #101010;
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: -1.5px;
 }
 
-.logo span {
+.brand span {
   color: #e8192c;
 }
 
-.nav-links {
+.brand sup {
+  font-size: 9px;
+  margin-left: 3px;
+}
+
+.header-nav {
   display: flex;
-  gap: 30px;
+  gap: 38px;
 }
 
-.nav-links a {
+.header-nav a {
+  color: #686660;
+  font-size: 13px;
+  font-weight: 500;
   text-decoration: none;
-  color: #555555;
-  font-size: 14px;
+  transition: color 0.2s;
 }
 
-.nav-links a:hover {
+.header-nav a:hover {
   color: #e8192c;
 }
 
-.cart-button {
-  border: 1px solid #eeeeee;
-  background: white;
-  padding: 10px 16px;
-  border-radius: 8px;
-  cursor: pointer;
-  font-weight: 600;
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 25px;
 }
 
-@media (max-width: 600px) {
-  .header-container {
-    padding: 15px;
+.cart-trigger {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: none;
+  background: transparent;
+  color: #101010;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.cart-count {
+  min-width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  background: #e8192c;
+  color: white;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.header-shop-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  background: #101010;
+  color: white;
+  padding: 12px 18px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  font-weight: 700;
+  transition: background 0.2s;
+}
+
+.header-shop-link:hover {
+  background: #e8192c;
+}
+
+@media (max-width: 650px) {
+  .header-inner {
+    padding: 0 5%;
   }
 
-  .nav-links {
+  .header-nav,
+  .header-shop-link {
     display: none;
+  }
+
+  .brand {
+    font-size: 21px;
   }
 }

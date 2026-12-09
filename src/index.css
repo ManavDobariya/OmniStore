@@ -1,4 +1,16 @@
 
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  font-family: 'Barlow', sans-serif;
+  color: #101010;
+  background: #f5f3ef;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -7,20 +19,33 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 90px;
 }
 
 body {
-  font-family: Arial, sans-serif;
-  background: #ffffff;
-  color: #111111;
   min-width: 320px;
+  min-height: 100vh;
+  background: #f5f3ef;
 }
 
 button,
+input {
+  font: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
 a {
   -webkit-tap-highlight-color: transparent;
 }
 
-button {
-  font-family: inherit;
+img {
+  max-width: 100%;
+}
+
+::selection {
+  background: #e8192c;
+  color: white;
 }
