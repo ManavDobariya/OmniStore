@@ -21,7 +21,7 @@ function Cart({
   removeFromCart,
 }) {
   const formatPrice = (price) =>
-    price.toLocaleString("en-IN", {
+    Number(price ?? 0).toLocaleString("en-IN", {
       style: "currency",
       currency: "INR",
       maximumFractionDigits: 0,

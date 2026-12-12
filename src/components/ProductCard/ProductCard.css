@@ -1,6 +1,16 @@
 
-.product-card {
+.product-card-link {
+  display: block;
   min-width: 0;
+  text-decoration: none;
+  color: inherit;
+}
+
+.product-card {
+  height: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
   background: #ffffff;
   border: 1px solid #e9e7e2;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
@@ -75,6 +85,9 @@
 
 .product-details {
   padding: 19px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 
 .product-meta {
@@ -95,6 +108,7 @@
 }
 
 .product-card-bottom {
+  margin-top: auto;
   display: flex;
   justify-content: space-between;
   align-items: center;

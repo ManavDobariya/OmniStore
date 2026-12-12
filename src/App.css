@@ -3,10 +3,13 @@
   width: 100%;
   min-height: 100vh;
   overflow-x: clip;
+  display: flex;
+  flex-direction: column;
 }
 
 main {
   width: 100%;
+  flex: 1;
 }
 
 button {

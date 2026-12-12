@@ -1,0 +1,69 @@
+.not-found-section {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 80px 6% 110px;
+}
+
+.not-found-card {
+  min-height: 360px;
+  background: #eeece7;
+  border: 1px solid #e4e1db;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 45px 25px;
+}
+
+.not-found-eyebrow {
+  color: #e8192c;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+}
+
+.not-found-card h1 {
+  font-size: clamp(36px, 5vw, 62px);
+  font-weight: 900;
+  letter-spacing: -2.5px;
+  color: #101010;
+  margin-bottom: 16px;
+}
+
+.not-found-card h1 span {
+  color: #e8192c;
+}
+
+.not-found-card p {
+  max-width: 420px;
+  color: #77746e;
+  font-size: 14px;
+  line-height: 1.75;
+  margin-bottom: 28px;
+}
+
+.not-found-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: #101010;
+  color: white;
+  text-decoration: none;
+  padding: 15px 22px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  transition: background 0.2s;
+}
+
+.not-found-button:hover {
+  background: #e8192c;
+}
+
+@media (max-width: 500px) {
+  .not-found-section {
+    padding: 50px 5% 80px;
+  }
+}

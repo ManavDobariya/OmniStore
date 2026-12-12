@@ -81,6 +81,7 @@
   border: 1px solid #e7e5e0;
   color: #77746e;
   font-size: 11px;
+  text-transform: capitalize;
   cursor: pointer;
   transition: all 0.2s;
 }

@@ -1,4 +1,5 @@
 
+import { Link } from "react-router-dom";
 import { ShoppingBag, ArrowUpRight } from "lucide-react";
 import "./Header.css";
 
@@ -7,14 +8,14 @@ function Header({ cartCount, onOpenCart }) {
     <header className="header">
       <div className="header-inner">
 
-        <a href="#" className="brand">
+        <Link to="/" className="brand">
           OMNI<span>STORE.</span>
           <sup>®</sup>
-        </a>
+        </Link>
 
         <nav className="header-nav">
-          <a href="#">Home</a>
-          <a href="#products">Collection</a>
+          <Link to="/">Home</Link>
+          <Link to="/#products">Collection</Link>
           <a href="#footer">About us</a>
         </nav>
 
@@ -33,9 +34,9 @@ function Header({ cartCount, onOpenCart }) {
             </span>
           </button>
 
-          <a href="#products" className="header-shop-link">
+          <Link to="/#products" className="header-shop-link">
             SHOP NOW <ArrowUpRight size={15} />
-          </a>
+          </Link>
         </div>
 
       </div>

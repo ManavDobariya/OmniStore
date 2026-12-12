@@ -1,16 +1,22 @@
+import { Link } from "react-router-dom";
 import { ArrowUpRight, ArrowUp } from "lucide-react";
 import { FaInstagram, FaGithub } from "react-icons/fa";
 
 import "./Footer.css";
 
 function Footer() {
+  const scrollToTop = (e) => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   return (
     <footer className="footer" id="footer">
       <div className="footer-main">
         <div className="footer-brand-section">
-          <a href="#" className="footer-brand">
+          <Link to="/" className="footer-brand">
             OMNI<span>STORE.</span>
-          </a>
+          </Link>
 
           <p>
             Good things. Great finds.
@@ -35,9 +41,9 @@ function Footer() {
 
         <div className="footer-column">
           <span>EXPLORE</span>
-          <a href="#">Home</a>
-          <a href="#products">Collection</a>
-          <a href="#products">Products</a>
+          <Link to="/">Home</Link>
+          <Link to="/#products">Collection</Link>
+          <Link to="/#products">Products</Link>
         </div>
 
         <div className="footer-column">
@@ -53,7 +59,7 @@ function Footer() {
         </div>
 
         <div className="footer-top-link">
-          <a href="#">
+          <a href="#top" onClick={scrollToTop}>
             BACK TO TOP <ArrowUp size={16} />
           </a>
         </div>
