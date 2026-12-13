@@ -1,4 +1,6 @@
 
+import { useContext } from "react";
+import { Link } from "react-router-dom";
 import {
   X,
   Plus,
@@ -9,17 +11,20 @@ import {
   ShoppingCart,
 } from "lucide-react";
 
+import { CartContext } from "../../context/CartContext.jsx";
 import "./Cart.css";
 
-function Cart({
-  isOpen,
-  onClose,
-  cart,
-  cartCount,
-  cartTotal,
-  updateQuantity,
-  removeFromCart,
-}) {
+function Cart() {
+  const {
+    isCartOpen,
+    closeCart,
+    cart,
+    cartCount,
+    cartTotal,
+    updateQuantity,
+    removeFromCart,
+  } = useContext(CartContext);
+
   const formatPrice = (price) =>
     Number(price ?? 0).toLocaleString("en-IN", {
       style: "currency",
@@ -30,17 +35,17 @@ function Cart({
   return (
     <>
       <div
-        className={`cart-overlay ${isOpen ? "visible" : ""}`}
-        onClick={onClose}
+        className={`cart-overlay ${isCartOpen ? "visible" : ""}`}
+        onClick={closeCart}
         aria-hidden="true"
       />
 
       <aside
-        className={`cart-drawer ${isOpen ? "open" : ""}`}
+        className={`cart-drawer ${isCartOpen ? "open" : ""}`}
         role="dialog"
         aria-modal="true"
         aria-label="Shopping cart"
-        aria-hidden={!isOpen}
+        aria-hidden={!isCartOpen}
       >
 
         <div className="cart-drawer-header">
@@ -57,9 +62,9 @@ function Cart({
 
           <button
             className="cart-close"
-            onClick={onClose}
+            onClick={closeCart}
             aria-label="Close cart"
-            tabIndex={isOpen ? 0 : -1}
+            tabIndex={isCartOpen ? 0 : -1}
           >
             <X size={21} />
           </button>
@@ -81,7 +86,7 @@ function Cart({
               your favourites yet.
             </p>
 
-            <button onClick={onClose}>
+            <button onClick={closeCart} tabIndex={isCartOpen ? 0 : -1}>
               EXPLORE COLLECTION
               <ArrowRight size={16} />
             </button>
@@ -116,7 +121,7 @@ function Cart({
                         <button
                           onClick={() => updateQuantity(item.id, -1)}
                           aria-label={`Decrease ${item.title}`}
-                          tabIndex={isOpen ? 0 : -1}
+                          tabIndex={isCartOpen ? 0 : -1}
                         >
                           <Minus size={13} />
                         </button>
@@ -126,7 +131,7 @@ function Cart({
                         <button
                           onClick={() => updateQuantity(item.id, 1)}
                           aria-label={`Increase ${item.title}`}
-                          tabIndex={isOpen ? 0 : -1}
+                          tabIndex={isCartOpen ? 0 : -1}
                         >
                           <Plus size={13} />
                         </button>
@@ -137,7 +142,7 @@ function Cart({
                         className="cart-remove"
                         onClick={() => removeFromCart(item.id)}
                         aria-label={`Remove ${item.title}`}
-                        tabIndex={isOpen ? 0 : -1}
+                        tabIndex={isCartOpen ? 0 : -1}
                       >
                         <Trash2 size={15} />
                       </button>
@@ -167,14 +172,20 @@ function Cart({
                 Shipping and taxes calculated at checkout.
               </p>
 
-              <button className="checkout-button" disabled>
+              <Link
+                to="/checkout"
+                className="checkout-button"
+                onClick={closeCart}
+                tabIndex={isCartOpen ? 0 : -1}
+              >
                 CHECKOUT
                 <ArrowRight size={17} />
-              </button>
+              </Link>
 
               <button
                 className="continue-shopping"
-                onClick={onClose}
+                onClick={closeCart}
+                tabIndex={isCartOpen ? 0 : -1}
               >
                 <ShoppingCart size={15} />
                 CONTINUE SHOPPING

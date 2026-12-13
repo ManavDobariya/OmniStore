@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useContext } from "react";
 import { useParams, Link } from "react-router-dom";
 import {
   ArrowLeft,
@@ -7,11 +7,13 @@ import {
   AlertCircle,
 } from "lucide-react";
 
+import { CartContext } from "../../context/CartContext.jsx";
 import "./ProductDetail.css";
 
 const USD_TO_INR = 85;
 
-function ProductDetail({ onAddToCart }) {
+function ProductDetail() {
+  const { addToCart } = useContext(CartContext);
   const { id } = useParams();
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -224,7 +226,7 @@ function ProductDetail({ onAddToCart }) {
           <button
             type="button"
             className="detail-add-button"
-            onClick={() => onAddToCart(product)}
+            onClick={() => addToCart(product)}
           >
             ADD TO CART
             <ShoppingBag size={17} />

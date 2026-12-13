@@ -1,9 +1,13 @@
 
+import { useContext } from "react";
 import { Link } from "react-router-dom";
 import { ShoppingBag, ArrowUpRight } from "lucide-react";
+import { CartContext } from "../../context/CartContext.jsx";
 import "./Header.css";
 
-function Header({ cartCount, onOpenCart }) {
+function Header() {
+  const { cartCount, openCart } = useContext(CartContext);
+
   return (
     <header className="header">
       <div className="header-inner">
@@ -22,7 +26,7 @@ function Header({ cartCount, onOpenCart }) {
         <div className="header-actions">
           <button
             className="cart-trigger"
-            onClick={onOpenCart}
+            onClick={openCart}
             aria-label={`Open shopping cart, ${cartCount} items`}
           >
             <ShoppingBag size={19} strokeWidth={1.8} />

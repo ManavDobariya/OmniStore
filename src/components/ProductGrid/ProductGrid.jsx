@@ -13,7 +13,6 @@ function ProductGrid({
   setSearch,
   category,
   setCategory,
-  onAddToCart,
 }) {
   const categories = [
     "All",
@@ -146,7 +145,6 @@ function ProductGrid({
                 <ProductCard
                   key={product.id}
                   product={product}
-                  onAddToCart={onAddToCart}
                 />
               ))}
             </div>

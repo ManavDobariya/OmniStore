@@ -1,9 +1,13 @@
 
+import { useContext } from "react";
 import { Link } from "react-router-dom";
 import { ShoppingBag, ArrowUpRight } from "lucide-react";
+import { CartContext } from "../../context/CartContext.jsx";
 import "./ProductCard.css";
 
-function ProductCard({ product, onAddToCart }) {
+function ProductCard({ product }) {
+  const { addToCart } = useContext(CartContext);
+
   const price = Number(product.price ?? 0).toLocaleString("en-IN", {
     style: "currency",
     currency: "INR",
@@ -20,7 +24,7 @@ function ProductCard({ product, onAddToCart }) {
   const handleAddToCart = (e) => {
     e.preventDefault();
     e.stopPropagation();
-    onAddToCart(product);
+    addToCart(product);
   };
 
   return (
