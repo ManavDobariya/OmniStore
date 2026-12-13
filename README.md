@@ -33,6 +33,11 @@ OmniStore is a React frontend application that fetches live product data from Du
 ```text
 public/
 ├── _redirects
+screenshots/
+├── home.png
+├── product-detail.png
+├── checkout.png
+└── order-placed.png
 src/
 ├── components/
 │   ├── Cart/
@@ -56,13 +61,17 @@ src/
 
 ## Screenshots
 
-<!-- Add your screenshots after running locally or deploying:
-![Home Page](path-to-home-screenshot.png)
-![Product Detail Page](path-to-detail-screenshot.png)
-![Checkout & Order Summary](path-to-checkout-screenshot.png)
--->
+### Home & Product Collection (`/`)
+![OmniStore Home & Product Collection](./screenshots/home.png)
 
-_Capture screenshots of the Home collection grid, Product Detail page, Cart drawer, and Checkout/Order Placed screens and embed them here before pushing your final showcase._
+### Product Detail Page (`/product/:id`)
+![OmniStore Product Detail Page](./screenshots/product-detail.png)
+
+### Checkout & Coupon Discount (`/checkout`)
+![OmniStore Checkout & Order Summary](./screenshots/checkout.png)
+
+### Order Placed Confirmation
+![OmniStore Order Placed Confirmation](./screenshots/order-placed.png)
 
 ## Installation
 
